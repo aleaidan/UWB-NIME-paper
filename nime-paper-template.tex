@@ -68,6 +68,7 @@
 
 %% This package avoids urls margin overflow
 \usepackage{xurl}
+\usepackage{svg}
 
 \usepackage{CJKutf8}
 
@@ -96,9 +97,19 @@
 %%
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
-\title {UWBs in Interactive Installations}
+\title {Multi User Interaction with UWBs in Immersive Audio Visual Systems}
 
 
+multi user interaction, uwbs, immerssive audio visual system, with UWBs for increased accessibility and portability  human to human interaction HHI
+
+community and CO design process
+
+
+Related works, subsections.. 
+
+
+Abstract: 
+Access ability and portability 
 %% The "author" command and its associated commands are used to define
 %% the authors and their affiliations.
 %% Of note is the shared affiliation of the first two authors, and the
@@ -136,7 +147,7 @@
 
 \author{Mia Wood}
 
-\email{orlando@meatatlanta.org}
+\email{mwood75@gatech.edu}
 \affiliation{%
   \institution{Georgia Institute of Technology}
   \city{Atlanta}
@@ -144,7 +155,7 @@
   \country{United States}
 }
 
-\author{Henrik non Coler}
+\author{Henrik von Coler}
 \email{hvc@gatech.edu}
 \affiliation{%
   \institution{Georgia Institure of Technology}
@@ -199,36 +210,91 @@ By using UWB wearables calculating time of flight from four UWB anchors placed o
 
 This paper describes VIRIDITAS, a UWB-driven installation developed by M.E.A.T. [with support from Georgia Tech Arts and L42i]. Up to four participants wear custom devices that report their position within a floor-projected area, and host a small speaker. Their movements shape both a shared quadraphonic soundscape and a projected virtual landscape, while each wearable also plays a local layer of sound of its own. Because every participant is both a source of data and an emitter of sound, the instrument cannot be played by one person alone: its behavior emerges from where people stand and from how they move in relation to one another.
 
-VIRIDITAS is also a systems problem. Five or more programs run at once, passing position data between them in real time, and the design decisions about what each program owns shaped the work as much as any mapping did. We therefore present the installation as a whole, from sensing through sound and image to the physical layout, before turning to what UWB offers as an interface for expression.
+VIRIDITAS is also a system problem. Five or more programs run at once, passing position data between them in real time, and the design decisions about what each program owns shaped the work as much as any mapping did. We therefore present the installation as a whole, from sensing through sound and image to the physical layout, before turning to what UWB offers as an interface for expression.
 
 \section{Related Work}
 
-While this project utilized UWBs in this specific way, here are some related projects that utilized UWBs to achieve similar goals.. 
+The following section reviews previous installations that have utilized UWB senors as the main mode of interaction. This includes UWB wearables, 
 
 \section{Concept and Experience}
 
-"city in forest" , surveilenc commentary, etc
+"city in forest" , surveillance commentary, etc
 
 \section{System Architecture}
-
-[flowchart here!]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/technical_architecture.pdf}
+    \caption{Technical Architecture for VIRIDITAS}
+    \label{fig:system-overview}
+\end{figure}
+The technical goal of VIRIDITAS was to create an indoor positioning system that tracked the positions of multiple users within a given space in an accurate and low latency manner. The system was realized by using eight ultra wideband (time of flight) sensors mounted with speakers, a processing node, a supercollider server, and an unreal engine virtual environment. 
 
 \subsection{UWB Tracking and Data Normalization}
-The project architecture consists of... 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/uwb.png}
+    \caption{Live Feedback View}
+    \label{fig:system-overview}
+\end{figure}
+Ultra wideband sensors function using an anchor-tag model. At any point in time, one anchor can send a pulse to a tag (or vice versa). The time of flight of the pulse is calculated and used to derive a centimeter level distance between the two. 
 
-\subsection{Audio Engine}
-supercollider discussion
+VIRIDITAS builds on this concept by implementing a round-robin messaging protocol to compute the distances between multiple anchors and tags. Four sensors are assigned as anchors (forming the outer bounds of the measured space) and four sensors are assigned as tags (to be worn by multiple players). 
 
-\subsection{Visual Engine}
-unreal engine discussion
+Anchor One functions as the conductor of the messaging protocol. It holds a list of tag-anchor and anchor-anchor exchanges that it must make and then executes them one by one. Each measurement made is sent over UDP to the processing node. In each round, seventeen exchanges are made. (MEASURE SYSTEM IN REAL TIME -- 150 MS IS THE THEORETICAL TIME PER ROUND, NOT ACTUAL -- NEEDS TO BE PROPERLY MEASURED). 
+
+As measurements are delivered via UDP to the processing node, the node listens to each measurement, converts it into a normalized (-1,-1) to (1,1) space, infers the distances between each tag using existing measurements, and finally sends out the normalized data over OSC to SuperCollider and Unreal Engine. The messaging protcol is reserved to Core 1 on the UWB sensor so it does not interfere with the audio protocol.
+
+\subsection{SuperCollider}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/sc.png}
+    \caption{Feedback window in SuperCollider}
+    \label{fig:unreal-environment}
+\end{figure}
+
+Normalized data is received from the processing node and passed in as control data for four existing synthDefs in SuperCollider. The synthDefs are updated as the data comes in and their output is streamed upwards back to the corresponding tags. To do this, SuperCollider writes a writes a ring buffer, converts the audio into 16kHz (to match the output quality of the small wearable drivers and reduce latency), packages 160 samples every 10ms, and sends it out. The audio processing is reserved to use Core 0 on the UWB sensor, so it does not interfere with the distance messaging protocol. 
+
+\subsection{Unreal Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/teaser.jpg}
+    \caption{Virtual Environment in Unreal Engine}
+    \label{fig:unreal-environment}
+\end{figure}
+
+VIRIDITAS' virtual environment was built out using Unreal Engine. Normalized data is sent to OSC listeners in the virtual environment. The data is converted into pixel space and is used as control parameters to move around a series of invisible spheres (one for each tag). These spheres change the physics of the environment and create the illusion of walking through virtual space. 
 
 \section{Wearables}
+The wearables serve as the primary physical interface between participants and the virtual environment of VIRIDITAS. Each device functions as both a source of positional data and an emitter of localized sound, allowing participants to simultaneously influence and experience the installation's audiovisual composition. Rather than treating the wearables as discrete pieces of tracking hardware, their development was approached as an opportunity to extend the narrative of the virtual environment into the physical space.
 
 \subsection{Industrial Design}
+The industrial design of the wearables was informed by an exploration of the physical artifacts associated with wayfinding and communicating within outdoor environments. Given the depiction of a virtual natural landscape, the design process considered the circumstances under which participants might inhabit such an environment, what objects they might carry, and how they might communicate with one another.
+
+The walkie-talkie emerged as a primary design reference due to its association with outdoor exploration, remote communication, and collective navigation. Its recognizable visual language provided a foundation for developing an artifact that felt contextually appropriate within the environment. By referencing an existing communication device, the design situates participants within an imagined environmental context while establishing a conceptual relationship between the wearables and their function as instruments of interpersonal interaction.
+
+Unlike conventional walkie-talkies, which facilitate the direct transmission of information, the wearables in VIRIDITAS facilitate a form of indirect, nonverbal communication through sound and spatial relationships. Participants communicate through their movement, proximity, and positioning relative to one another, with these relationships informing the resulting soundscape. The familiar typology of the walkie-talkie is therefore reinterpreted as an interface for collective musical expression.
+
+The physical design is also considered in the relationship between the artifact and the participant's body. As the installation relies on continuous movement through a shared space, the wearables were designed to accommodate bodily movement without requiring sustained visual attention or manual input. The intention was to encourage participants to direct their attention toward the environment, its audiovisual responses, and the presence of other participants rather than towards the device itself.
+
+Through this approach, the wearables occupy a two-part role as functional technological objects and narrative artifacts, bridging the physical and virtual components of the installation.
 
 \subsection{Embedded Electronics}
 
 \subsection{Fabrication}
+The wearable enclosures were developed through iterative 3D modeling and fabricated using fused deposition modeling (FDM) with polyethylene terephthalate glycol (PETG). Additive manufacturing allowed the integration of functional and aesthetic features, including the rectangular speaker perforations, rope attachment handles, and internal geometry necessary to accommodate the embedded electronics.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/wearable wireframe.png}
+    \caption{Wearable Enclosure Wireframe}
+    \label{fig:unreal-environment}
+\end{figure}
+
+Several iterations of the enclosure were developed to evaluate its scale in relation to both the participant's body and the dimensional requirements of the internal hardware. Size testing informed the overall proportions of the device, balancing sufficient internal volume for the electronic components with the comfort and wearability of the enclosure. The iterative nature of FDM printing allowed these dimensional adjustments to be made without requiring changes to dedicated manufacturing tooling.
+
+Heat-set threaded inserts were incorporated into the printed enclosures to facilitate assembly and disassembly, providing access to the internal electronics for maintenance and troubleshooting. The rectangular perforations were positioned in alignment with the embedded speaker, allowing sound to exit the enclosure while preserving the continuity of the external form.
+
+The use of additive manufacturing also supported the reproducibility and scalability of the installation. Maintaining a digital model of the enclosure allowed multiple consistent units to be fabricated without dedicated tooling, while enabling the production of replacement components and additional wearables for future deployments. This approach provides flexibility for subsequent iterations of the installation, including modifications to the embedded hardware, physical form, or number of participants.
 
 \section{Mapping and Interaction Design}
 

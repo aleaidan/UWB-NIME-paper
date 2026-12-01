@@ -167,7 +167,7 @@ Access ability and portability
 
 %% ATTENTION: CHANGE THE LINE BELOW
 %% Shortened Authors' Names:
-\renewcommand{\shortauthors}{First Author's Surname et al.}
+\renewcommand{\shortauthors}{Suarez et al.}
 %% By default, the full list of authors will be used in the page
 %% headers. Often, this list is too long, and will overlap
 %% other information printed in the page headers. This command allows
@@ -179,13 +179,13 @@ Access ability and portability
 %% article.
 \begin{abstract}
 
-\textit{Within the ever expanding continuum of immersive sound and media installations, artists continually seek new technologies to expand their creative toolkits. This paper presents VIRIDITAS, an interactive audiovisual installation in which up to four participants wear custom Ultra-Wideband (UWB) wearables that together form a communal musical instrument. UWB anchors at the corners of a floor-projected area track each wearer’s X/Y position. A single stream of position data, distributed over OSC, simultaneously drives a SuperCollider sound engine, which generates a quadraphonic ambient soundscape and a local soundscape on each wearable’s embedded speaker, as well as an Unreal Engine environment, which is projection-mapped onto the floor beneath the participants. Rather than reading position as a control signal for a single player, the system treats each person’s location, and their locations relative to one another, as expressive material.  In the following material, we will describe the system’s architecture, wearables, and mappings from position to sound and image, as well as discuss UWB’s strengths and limitations as an expressive interface, including [accuracy, latency, and body occlusion], along with directions for future work.}
+\textit{Within the ever expanding continuum of immersive sound and media installations, artists continually seek new technologies to expand their creative toolkits. This paper provides a rationale for choosing UWB sensors for multi user interaction in audio visual installations through the overview of \textit{VIRIDITAS}, an interactive audiovisual installation in which up to four participants wear custom Ultra-Wideband (UWB) wearables that together form a communal musical instrument. UWB anchors at the corners of a floor-projected area track each wearer’s X/Y position. A single stream of position data, distributed over OSC, simultaneously drives a SuperCollider sound engine, which generates a quadraphonic ambient soundscape and a local soundscape on each wearable’s embedded speaker, as well as an Unreal Engine environment, which is projected onto the floor for participants to walk over. Rather than reading position as a control signal for a single player, the system treats each person’s location, and their locations relative to one another, as expressive material.  In the following material, we will describe the system’s architecture, wearables, and mappings from position to sound and image, as well as discuss UWB’s strengths and limitations as an expressive interface, including \(accuracy, latency, and body occlusion\), along with directions for future work.}
 \end{abstract}
 
 %%
 %% Keywords. The author(s) should pick words that accurately describe
 %% the work being presented. Separate the keywords with commas.
-\keywords{Ultra-Wideband, Wearables, Super Collider, Touch Designer, Unreal Engine}
+\keywords{Ultra-Wideband, Wearables, Super Collider, Touch Designer, Unreal Engine, HCI}
   
 %% A "teaser" image appears between the author and affiliation
 %% information and the body of the document, and typically spans the
@@ -208,13 +208,55 @@ When designing immersive installations featuring live responses to human interac
 
 By using UWB wearables calculating time of flight from four UWB anchors placed on each corner of the virtual environment, we were able to extract useful data whil...
 
-This paper describes VIRIDITAS, a UWB-driven installation developed by M.E.A.T. [with support from Georgia Tech Arts and L42i]. Up to four participants wear custom devices that report their position within a floor-projected area, and host a small speaker. Their movements shape both a shared quadraphonic soundscape and a projected virtual landscape, while each wearable also plays a local layer of sound of its own. Because every participant is both a source of data and an emitter of sound, the instrument cannot be played by one person alone: its behavior emerges from where people stand and from how they move in relation to one another.
+This paper describes \textit{VIRIDITAS}, a UWB-driven installation developed by M.E.A.T. [with support from Georgia Tech Arts and L42i]. Up to four participants wear custom devices that report their position within a floor-projected area, and host a small speaker. Their movements shape both a shared quadraphonic soundscape and a projected virtual landscape, while each wearable also plays a local layer of sound of its own. Because every participant is both a source of data and an emitter of sound, the instrument cannot be played by one person alone: its behavior emerges from where people stand and from how they move in relation to one another.
 
-VIRIDITAS is also a system problem. Five or more programs run at once, passing position data between them in real time, and the design decisions about what each program owns shaped the work as much as any mapping did. We therefore present the installation as a whole, from sensing through sound and image to the physical layout, before turning to what UWB offers as an interface for expression.
+\textit{VIRIDITAS} is also a system problem. Five or more programs run at once, passing position data between them in real time, and the design decisions about what each program owns shaped the work as much as any mapping did. We therefore present the installation as a whole, from sensing through sound and image to the physical layout, before turning to what UWB offers as an interface for expression.
 
 \section{Related Work}
 
-The following section reviews previous installations that have utilized UWB senors as the main mode of interaction. This includes UWB wearables, 
+\textit{VIRIDITAS} draws on a few lines of work including; collaborative instruments in which several people share one sounding space, the tracking technologies that let the installation know where its users are,  the use of UWB in performance and music, and wearable sensors. We review each in turn and then situate our contribution.
+
+\subsection{Shared Spatial Instruments}
+
+Collaborative musical interfaces are a long-standing NIME topic. Blaine and Fels observe that most public collaborative sound installations restrict musical control so that novice musicians can join quickly, at the cost of an upward path toward virtuosity with a given interface \cite{blaineContextsCollaborativeMusical2003}. The Jam-O-Drum placed up to six players around one tabletop of velocity-sensitive pads and projected graphics, aiming to serve novices and trained musicians alike \cite{blaineJamODrumInteractiveMusic2000}. Later multi-touch tables such as the Bricktable extended shared surfaces to both installation and performance \cite{hochenbaumDesigningExpressiveMusical2010}.
+
+Moving the shared surface to the floor makes the whole body the controller. An early precedent is the stage enviornment of Matthew Reynolds et al., which tracked four performers by ultrasonic time of flight between body-worn emitters and receivers around the floor \cite{reynoldsImmersiveMultiuserMusical2001}. \textit{VIRIDITAS} revisits that sensing geometry with UWB and opens it to walk-in visitors. LoopJam tracked visitors with a Kinect depth camera, mapping their positions and beat-inclined movement onto a similarity map of sound loops \cite{frissonLoopJamTurningDance2012}. Multitoe used frustrated total internal reflection in a back-projected floor to sense the pressure of users' soles, precisely enough to recognize foot postures and identify individual users \cite{augstenMultitoeHighprecisionInteraction2010}.
+
+Two recent NIME works are especially close to ours. Alshamrani et al. give up to four performers handheld projectors that cast shapes onto a shared wall; a ceiling camera reads each shape's geometry to infer which of five floor positions its performer occupies, and performers who gather in the same region converge musically \cite{alshamraniCollaborativeSoundInstallation2026}. They avoid tracking bodies altogether, using the projection as both feedback and sensor. \textit{Since Everyone's a DJ}, presented in the Immersive Open Studio in Atlanta, supports up to four participants with four depth cameras and hand-pose estimation, mapping each person's distance from a camera to volume \cite{wangImmersiveOpenStudio2026}. Its authors report that tracking was sensitive to field of view, camera angle, participant position, and ambient light, and that handoff between overlapping camera regions remained unresolved.
+
+These works increasingly treat the group's spatial configuration as musical material. \textit{VIRIDITAS} pursues the same idea but measures relative distances between participants and the local position within the installation directly, from the devices they wear and 4 anchor nodes.
+
+
+\subsection{Sensing Position for Interactive Audio}
+
+The camera-based systems above share familiar constraints. Zhang et al. note that the Kinect's roughly 4.5 m range can be exceeded on a large stage and that its placement can block the audience's view \cite{zhangDesignInteractiveSpatial2019}. Cao et al. add that vision degrades under lighting variation and occlusion and depends on external infrastructure \cite{caoViSigAutomaticInterpretation2023}. Both concerns are present in \textit{VIRIDITAS}, where the room is kept dark for floor projection and participants are invited to cluster together.
+
+ Manousakis built a WiFi localization framework around visitors' own phones, tablets and laptops, turning a wireless network into a collective instrument \cite{manousakisNetworkSpacesCollaborative2012}. On the rendering side, Hamilton's UDKOSC links a game engine to OSC in both directions, streaming actor positions out to drive sound and accepting OSC input to choreograph actors and cameras within the game space \cite{hamiltonSonifyingGameSpaceChoreographies2013}. \textit{VIRIDITAS} uses the same kind of bridge, but its OSC input comes from physical bodies, and the same stream drives SuperCollider at the same time.
+
+
+\subsection{Ultra-Wideband in Performance and Music}
+
+UWB radios transmit pulses only nanoseconds long, which receivers timestamp precisely enough to estimate time of flight with decimeter-level error \cite{turchetRealTimeMusicalHaptics2025}. Wang et al. address two obstacles to multi-user UWB localization, clock synchronization between nodes and the number of users a system can locate, with a pseudo-synchronization scheme in which tags only receive signals from fixed base stations \cite{wangDesignMultiuserIndoor2017}. Our round-robin schedule (see System Architecture) tackles the same issue at a smaller scale.
+
+On stage, Zhang et al. combined UWB positioning with Bluetooth triggering for spatial augmented reality, reporting system error of about 10 cm, rising to about 15 cm under occlusion \cite{zhangDesignInteractiveSpatial2019}. Lee et al. hid UWB tags inside props on a mixed-reality stage with front and floor projection, citing occlusion robustness, tracking volume and cost as advantages over Kinect and Vive \cite{leeNeverTellTrick2024}. Working from a cited accuracy of roughly 10–30 cm, they used 65 cm trigger zones and required a tag to stay put for 100 frames before acting on it, a reminder that UWB error shapes which mappings are viable.
+
+Turchet et al. use UWB as a communication link rather than for ranging, streaming audio from a performer's instrument to audience-worn haptic wearables. The signal reliably arrives before the instrument's acoustic sound, so the two can be realigned \cite{turchetRealTimeMusicalHaptics2025}.
+
+\subsection{UWB as a wearable}
+A newer line of work places UWB nodes on the body and treats the distances between them as input. ViSig fuses on-body UWB distances with inertial data from IMU's to recognize body signals such as umpire calls with over 90\% accuracy, arguing that on-body sensing avoids the lighting, occlusion and installation problems of cameras \cite{caoViSigAutomaticInterpretation2023}. MoViz uses the same kind of hardware to map  distance and orientation between devices to generative visuals, and proposes that several people wearing UWB devices could feed their inter-personal spacing into a visualization \cite{rajMoVizUWBIMUSensors2024}. \textit{VIRIDITAS} takes this proposal as a musical installation.
+
+The body is also UWB's main obstacle. Otim et al. show that worn tags create non-line-of-sight conditions, with body shadowing producing worst-case time-of-flight errors of about 30–60 cm \cite{otimFDTDEmpiricalExploration2019}. Cao et al. observe the same effect noting that when the torso blocks the direct path, the receiver locks onto a later reflection and overestimates distance. They corrected for it using inertial data and the fact that a measured distance can never be shorter than the true one [Cao et al. 2023]. This matters directly for \textit{VIRIDITAS}, where tags are worn and participants are encouraged to gather close together.
+
+
+\subsection{Participants as Sound Sources}
+
+A separate tradition in distributed music treats the audience as a loudspeaker array. Taylor traces it from José Maceda's \textit{Ugnayan} (1974) through Levin et al.'s \textit{Dialtones} (2001) to phone-based works up to 2016 [Taylor 2017]. In most of these works the distributed speakers render a composition controlled elsewhere. In \textit{VIRIDITAS} each wearable both senses and sounds: the local layer a participant hears from their own device is shaped by where they and the others are standing, so the source of each sound travels with the person whose position produced it.
+
+\subsection{Positioning This Work}
+
+To our knowledge, no prior installation combines (1) body-worn UWB tags as the sole sensing for a multi-user, floor-projected instrument, (2) participant distance as a primary mapping parameter, (3) wearables that are also loudspeakers, and (4) a single position stream that drives both a spatial sound engine and a game
+
+-engine visual environment. The sections that follow describe how these pieces fit together and what UWB contributes as an expressive interface.
 
 \section{Concept and Experience}
 
@@ -224,10 +266,10 @@ The following section reviews previous installations that have utilized UWB seno
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\linewidth]{images/technical_architecture.pdf}
-    \caption{Technical Architecture for VIRIDITAS}
+    \caption{Technical Architecture for \textit{VIRIDITAS}}
     \label{fig:system-overview}
 \end{figure}
-The technical goal of VIRIDITAS was to create an indoor positioning system that tracked the positions of multiple users within a given space in an accurate and low latency manner. The system was realized by using eight ultra wideband (time of flight) sensors mounted with speakers, a processing node, a supercollider server, and an unreal engine virtual environment. 
+The technical goal of \textit{VIRIDITAS} was to create an indoor positioning system that tracked the positions of multiple users within a given space in an accurate and low latency manner. The system was realized by using eight ultra wideband (time of flight) sensors mounted with speakers, a processing node, a supercollider server, and an unreal engine virtual environment. 
 
 \subsection{UWB Tracking and Data Normalization}
 \begin{figure}[H]
@@ -238,7 +280,7 @@ The technical goal of VIRIDITAS was to create an indoor positioning system that 
 \end{figure}
 Ultra wideband sensors function using an anchor-tag model. At any point in time, one anchor can send a pulse to a tag (or vice versa). The time of flight of the pulse is calculated and used to derive a centimeter level distance between the two. 
 
-VIRIDITAS builds on this concept by implementing a round-robin messaging protocol to compute the distances between multiple anchors and tags. Four sensors are assigned as anchors (forming the outer bounds of the measured space) and four sensors are assigned as tags (to be worn by multiple players). 
+\textit{VIRIDITAS} builds on this concept by implementing a round-robin messaging protocol to compute the distances between multiple anchors and tags. Four sensors are assigned as anchors (forming the outer bounds of the measured space) and four sensors are assigned as tags (to be worn by multiple players). 
 
 Anchor One functions as the conductor of the messaging protocol. It holds a list of tag-anchor and anchor-anchor exchanges that it must make and then executes them one by one. Each measurement made is sent over UDP to the processing node. In each round, seventeen exchanges are made. (MEASURE SYSTEM IN REAL TIME -- 150 MS IS THE THEORETICAL TIME PER ROUND, NOT ACTUAL -- NEEDS TO BE PROPERLY MEASURED). 
 
@@ -262,17 +304,17 @@ Normalized data is received from the processing node and passed in as control da
     \label{fig:unreal-environment}
 \end{figure}
 
-VIRIDITAS' virtual environment was built out using Unreal Engine. Normalized data is sent to OSC listeners in the virtual environment. The data is converted into pixel space and is used as control parameters to move around a series of invisible spheres (one for each tag). These spheres change the physics of the environment and create the illusion of walking through virtual space. 
+\textit{VIRIDITAS}' virtual environment was built out using Unreal Engine. Normalized data is sent to OSC listeners in the virtual environment. The data is converted into pixel space and is used as control parameters to move around a series of invisible spheres (one for each tag). These spheres change the physics of the environment and create the illusion of walking through virtual space. 
 
 \section{Wearables}
-The wearables serve as the primary physical interface between participants and the virtual environment of VIRIDITAS. Each device functions as both a source of positional data and an emitter of localized sound, allowing participants to simultaneously influence and experience the installation's audiovisual composition. Rather than treating the wearables as discrete pieces of tracking hardware, their development was approached as an opportunity to extend the narrative of the virtual environment into the physical space.
+The wearables serve as the primary physical interface between participants and the virtual environment of \textit{VIRIDITAS}. Each device functions as both a source of positional data and an emitter of localized sound, allowing participants to simultaneously influence and experience the installation's audiovisual composition. Rather than treating the wearables as discrete pieces of tracking hardware, their development was approached as an opportunity to extend the narrative of the virtual environment into the physical space.
 
 \subsection{Industrial Design}
 The industrial design of the wearables was informed by an exploration of the physical artifacts associated with wayfinding and communicating within outdoor environments. Given the depiction of a virtual natural landscape, the design process considered the circumstances under which participants might inhabit such an environment, what objects they might carry, and how they might communicate with one another.
 
 The walkie-talkie emerged as a primary design reference due to its association with outdoor exploration, remote communication, and collective navigation. Its recognizable visual language provided a foundation for developing an artifact that felt contextually appropriate within the environment. By referencing an existing communication device, the design situates participants within an imagined environmental context while establishing a conceptual relationship between the wearables and their function as instruments of interpersonal interaction.
 
-Unlike conventional walkie-talkies, which facilitate the direct transmission of information, the wearables in VIRIDITAS facilitate a form of indirect, nonverbal communication through sound and spatial relationships. Participants communicate through their movement, proximity, and positioning relative to one another, with these relationships informing the resulting soundscape. The familiar typology of the walkie-talkie is therefore reinterpreted as an interface for collective musical expression.
+Unlike conventional walkie-talkies, which facilitate the direct transmission of information, the wearables in \textit{VIRIDITAS} facilitate a form of indirect, nonverbal communication through sound and spatial relationships. Participants communicate through their movement, proximity, and positioning relative to one another, with these relationships informing the resulting soundscape. The familiar typology of the walkie-talkie is therefore reinterpreted as an interface for collective musical expression.
 
 The physical design is also considered in the relationship between the artifact and the participant's body. As the installation relies on continuous movement through a shared space, the wearables were designed to accommodate bodily movement without requiring sustained visual attention or manual input. The intention was to encourage participants to direct their attention toward the environment, its audiovisual responses, and the presence of other participants rather than towards the device itself.
 
